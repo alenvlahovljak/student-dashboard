@@ -55,4 +55,8 @@ The V1 migration creates the users table. Run ./mvnw javafx:run to open the appl
 
 ## Flow
 
-`LoginController` keeps the classroom `admin / admin` check. The **Create an account** link opens `register.fxml`; `RegisterController` validates fields and uses `AuthService.registerStudent()` to save a BCrypt hash in Neon. The form returns to login after success. The registered account is saved, but the classroom login still accepts only `admin / admin`. `SceneManager` centralizes scene loading. Step 5 asks students to add an index-number field and a new database migration.
+`LoginController` keeps the classroom `admin / admin` check. The **Create an account** link opens `register.fxml`; `RegisterController` validates fields and uses `AuthService.registerStudent()` to save a BCrypt hash in Neon. The form returns to login after success. The registered account is saved, but the classroom login still accepts only `admin / admin`. `SceneManager` centralizes scene loading. This branch is the starting point for the index-number exercise in `TASKS.md`.
+
+## Index-number exercise
+
+Students add the `index_number` column in a new Flyway V2 migration and carry the new registration field through FXML, controller, service, repository, and `User`. The solution is in `step-6`. No V2 migration file is included in this starter.
