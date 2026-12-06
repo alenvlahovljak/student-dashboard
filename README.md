@@ -1,18 +1,10 @@
 # Student Dashboard
 
-This snapshot adds the database connection and the first schema migration. Login still uses the classroom credentials admin / admin.
+This cumulative snapshot adds the database layer. The current UI still has its classroom test login. Step 4 connects registration; Steps 5 and 6 extend registration with a student index number.
 
-## Requirements
+## Requirements and connection
 
-JDK 25, Maven, and a Neon PostgreSQL database. The Maven wrapper is included. The Java package remains ba.unze.demo.
-
-## Database setup
-
-Create a Neon project and open Connect. Select the branch, database, and role; turn Connection pooling off. Copy the full connection string into the private .env file as instructed by .env.example. Keep the string out of Git.
-
-Copy .env.example to .env and paste the entire direct postgresql:// connection string from Neon Connect into DATABASE_URL. In macOS/Linux, run source .env. In Windows PowerShell, run . .\scripts\load-neon.ps1 to read the same .env file. In IntelliJ IDEA, set the derived DB_URL, DB_USER, and DB_PASSWORD in the run configuration.
-
-Use the direct Neon host with ?sslmode=require in DB_URL; verify the remote connection before class.
+Use JDK 25, Maven, and a Neon PostgreSQL database. Copy .env.example to .env, paste the full direct Neon connection string into DATABASE_URL, and run source .env on macOS/Linux or . .\scripts\load-neon.ps1 in Windows PowerShell. In IntelliJ IDEA, set DB_URL, DB_USER, and DB_PASSWORD in the run configuration. Use the direct connection from Neon Console > Connect with ?sslmode=require. Keep the real values out of Git.
 
 ## View the Neon database in IntelliJ IDEA
 
@@ -59,8 +51,8 @@ Windows PowerShell:
 
 The first `flyway:info` shows pending migrations. `flyway:migrate` applies them; the final `flyway:info` confirms their status. Keep the same terminal open so Flyway can read the values loaded from `.env`.
 
-Flyway creates the users table from V1__create_users_table.sql and records the version in flyway_schema_history. On a hosted service, the database usually exists already; this migration creates the table inside it.
+The V1 migration creates users and Flyway records it in flyway_schema_history.
 
-## Run
+## Backend
 
-Run ./mvnw javafx:run, or launch ba.unze.demo.Launcher from IntelliJ IDEA.
+`DBConnection` reads the JDBC URL and credentials from the environment. `UserRepository` follows the Repository pattern: it keeps the SQL for finding and inserting users in one place. `AuthService` is the service layer: it uses the repository and BCrypt to register or authenticate a user. The database UNIQUE constraint rejects duplicate usernames, and the repository turns that case into `false` for the UI. `User` is an immutable Java record for screen data; a record is a Java language feature, not a design pattern. The Java package remains `ba.unze.demo`.
