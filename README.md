@@ -1,6 +1,6 @@
 # Student Dashboard
 
-This Step 7 starter has Neon PostgreSQL registration, BCrypt password hashes, and V1/V2 Flyway migrations. Students connect the prepared authentication service to the login screen. The solution is in `step-8`.
+Step 8 completes database-backed login. A registered student can log in with a BCrypt-checked password and open the dashboard. Registration and the V1/V2 Flyway migrations remain available.
 
 ## Setup
 
@@ -51,8 +51,8 @@ Windows PowerShell:
 
 The first `flyway:info` shows pending migrations. `flyway:migrate` applies them; the final `flyway:info` confirms their status. Keep the same terminal open so Flyway can read the values loaded from `.env`.
 
-V1 creates the users table, and V2 adds the student index-number column. Run `./mvnw javafx:run` to open the application. Register a student and inspect the new row in IntelliJ. Login returns an error until the two TODOs in `TASKS.md` are completed.
+V1 creates the users table, and V2 adds the student index-number column. Run `./mvnw javafx:run` to open the application. Register a student and inspect the new row in IntelliJ. Log in with the registered account after the migration and registration checks.
 
 ## Flow and exercise
 
-`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. Complete its two TODOs: pass the service from `StudentDashboardApplication.showLogin()`, then call `authService.authenticate(username, password)` in `authenticateStudent()`. The dashboard initially greets the username. See `TASKS.md` for checks.
+`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`, which calls `authService.authenticate(username, password)`. A matching `User` is passed to the dashboard, which initially greets the username. See `TASKS.md` for the student exercise that this branch solves.

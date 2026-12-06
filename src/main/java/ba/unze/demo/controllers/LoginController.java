@@ -53,8 +53,7 @@ public class LoginController {
     }
 
     private Optional<User> authenticateStudent(String username, String password) throws SQLException {
-        // TODO Step 7: ask authService to check the username and password in Neon.
-        return Optional.empty();
+        return authService.authenticate(username, password);
     }
 
     @FXML

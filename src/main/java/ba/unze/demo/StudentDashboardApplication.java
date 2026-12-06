@@ -25,7 +25,7 @@ public class StudentDashboardApplication extends Application {
     public void showLogin() throws IOException {
         scenes.show("views/login.fxml", "Student Dashboard - Login", (LoginController controller) -> {
             controller.setApplication(this);
-            // TODO Step 7: give LoginController the AuthService used by registration.
+            controller.setAuthService(authService);
         });
     }
 
