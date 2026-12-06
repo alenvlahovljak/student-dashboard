@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="520.0" prefWidth="520.0" spacing="7.0"
+      xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/global.css"
+      fx:controller="ba.unze.demo.controllers.RegisterController">
+    <Label text="Create an account" styleClass="title" />
+    <Label text="First name" />
+    <TextField fx:id="firstNameField" maxWidth="320.0" promptText="First name" />
+    <Label text="Last name" />
+    <TextField fx:id="lastNameField" maxWidth="320.0" promptText="Last name" />
+    <Label text="Username" />
+    <TextField fx:id="usernameField" maxWidth="320.0" promptText="Username" />
+    <Label text="Password" />
+    <PasswordField fx:id="passwordField" maxWidth="320.0" promptText="At least 8 characters" />
+    <Label text="Confirm password" />
+    <PasswordField fx:id="confirmPasswordField" maxWidth="320.0" promptText="Confirm password" />
+    <Button onAction="#handleRegister" text="Register" />
+    <Hyperlink onAction="#handleBack" text="Back to login" />
+    <Label fx:id="messageLabel" alignment="CENTER" minHeight="38.0" wrapText="true" />
+</VBox>

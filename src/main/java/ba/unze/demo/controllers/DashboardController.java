@@ -1,6 +1,6 @@
 package ba.unze.demo.controllers;
 
-import ba.unze.demo.LoginApplication;
+import ba.unze.demo.StudentDashboardApplication;
 import ba.unze.demo.model.LoginModel;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -12,14 +12,14 @@ public class DashboardController {
     @FXML private Label errorLabel;
 
     private LoginModel loginModel;
-    private LoginApplication application;
+    private StudentDashboardApplication application;
 
     public void setModel(LoginModel loginModel) {
         this.loginModel = loginModel;
         welcomeLabel.setText("Welcome, " + loginModel.getCurrentUsername() + "!");
     }
 
-    public void setApplication(LoginApplication application) {
+    public void setApplication(StudentDashboardApplication application) {
         this.application = application;
     }
 

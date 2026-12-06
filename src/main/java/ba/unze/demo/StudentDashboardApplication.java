@@ -1,0 +1,46 @@
+package ba.unze.demo;
+
+import ba.unze.demo.controllers.DashboardController;
+import ba.unze.demo.controllers.LoginController;
+import ba.unze.demo.controllers.RegisterController;
+import ba.unze.demo.db.UserRepository;
+import ba.unze.demo.model.LoginModel;
+import ba.unze.demo.service.AuthService;
+import javafx.application.Application;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+public class StudentDashboardApplication extends Application {
+    private final LoginModel loginModel = new LoginModel();
+    private final AuthService authService = new AuthService(new UserRepository());
+    private SceneManager scenes;
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        scenes = new SceneManager(stage);
+        showLogin();
+        stage.show();
+    }
+
+    public void showLogin() throws IOException {
+        scenes.show("views/login.fxml", "Student Dashboard - Login", (LoginController controller) -> {
+            controller.setModel(loginModel);
+            controller.setApplication(this);
+        });
+    }
+
+    public void showRegister() throws IOException {
+        scenes.show("views/register.fxml", "Student Dashboard - Register", (RegisterController controller) -> {
+            controller.setApplication(this);
+            controller.setAuthService(authService);
+        });
+    }
+
+    public void showDashboard() throws IOException {
+        scenes.show("views/dashboard.fxml", "Student Dashboard", (DashboardController controller) -> {
+            controller.setModel(loginModel);
+            controller.setApplication(this);
+        });
+    }
+}

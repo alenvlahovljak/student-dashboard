@@ -1,10 +1,10 @@
 # Student Dashboard
 
-This cumulative snapshot adds the database layer. The current UI still has its classroom test login. Step 4 connects registration; Steps 5 and 6 extend registration with a student index number.
+This classroom app uses Neon PostgreSQL for student registration, BCrypt for password hashes, and Flyway for schema changes. The login still uses the classroom `admin / admin` check through Step 6. Step 5 gives students an index-number exercise; Step 6 shows its solution.
 
-## Requirements and connection
+## Setup
 
-Use JDK 25, Maven, and a Neon PostgreSQL database. Copy .env.example to .env, paste the full direct Neon connection string into DATABASE_URL, and run source .env on macOS/Linux or . .\scripts\load-neon.ps1 in Windows PowerShell. In IntelliJ IDEA, set DB_URL, DB_USER, and DB_PASSWORD in the run configuration. Use the direct connection from Neon Console > Connect with ?sslmode=require. Keep the real values out of Git.
+Use JDK 25. Create a Neon project and open Connect. Turn Connection pooling off, then paste the full connection string into DATABASE_URL in .env as shown in .env.example. On macOS/Linux run source .env; in Windows PowerShell run . .\scripts\load-neon.ps1. Configure the same DB_URL, DB_USER, and DB_PASSWORD in IntelliJ IDEA if launching there.
 
 ## View the Neon database in IntelliJ IDEA
 
@@ -51,8 +51,8 @@ Windows PowerShell:
 
 The first `flyway:info` shows pending migrations. `flyway:migrate` applies them; the final `flyway:info` confirms their status. Keep the same terminal open so Flyway can read the values loaded from `.env`.
 
-The V1 migration creates users and Flyway records it in flyway_schema_history.
+The V1 migration creates the users table. Run ./mvnw javafx:run to open the application. No default student account is inserted. Register a student and inspect the new row in IntelliJ. The classroom `admin / admin` login still works; the next student exercise extends registration with an index number.
 
-## Backend
+## Flow
 
-`DBConnection` reads the JDBC URL and credentials from the environment. `UserRepository` follows the Repository pattern: it keeps the SQL for finding and inserting users in one place. `AuthService` is the service layer: it uses the repository and BCrypt to register or authenticate a user. The database UNIQUE constraint rejects duplicate usernames, and the repository turns that case into `false` for the UI. `User` is an immutable Java record for screen data; a record is a Java language feature, not a design pattern. The Java package remains `ba.unze.demo`.
+`LoginController` keeps the classroom `admin / admin` check. The **Create an account** link opens `register.fxml`; `RegisterController` validates fields and uses `AuthService.registerStudent()` to save a BCrypt hash in Neon. The form returns to login after success. The registered account is saved, but the classroom login still accepts only `admin / admin`. `SceneManager` centralizes scene loading. Step 5 asks students to add an index-number field and a new database migration.
