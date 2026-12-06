@@ -1,0 +1,1 @@
+ALTER TABLE users ADD COLUMN index_number VARCHAR(20) UNIQUE;

@@ -14,6 +14,7 @@ public class RegisterController {
     @FXML private TextField firstNameField;
     @FXML private TextField lastNameField;
     @FXML private TextField usernameField;
+    @FXML private TextField indexNumberField;
     @FXML private PasswordField passwordField;
     @FXML private PasswordField confirmPasswordField;
     @FXML private Label messageLabel;
@@ -34,12 +35,17 @@ public class RegisterController {
         String firstName = firstNameField.getText().trim();
         String lastName = lastNameField.getText().trim();
         String username = usernameField.getText().trim();
+        String indexNumber = indexNumberField.getText().trim();
         String password = passwordField.getText();
         String confirmation = confirmPasswordField.getText();
 
-        if (firstName.isBlank() || lastName.isBlank() || username.isBlank()
+        if (firstName.isBlank() || lastName.isBlank() || username.isBlank() || indexNumber.isBlank()
                 || password.isBlank() || confirmation.isBlank()) {
             messageLabel.setText("Complete every field.");
+            return;
+        }
+        if (indexNumber.length() > 20) {
+            messageLabel.setText("Index number must be at most 20 characters.");
             return;
         }
         if (password.length() < 8) {
@@ -51,8 +57,8 @@ public class RegisterController {
             return;
         }
         try {
-            if (!authService.registerStudent(firstName, lastName, username, password)) {
-                messageLabel.setText("That username is already taken.");
+            if (!authService.registerStudent(firstName, lastName, username, indexNumber, password)) {
+                messageLabel.setText("That username or index number is already taken.");
                 return;
             }
             application.showLogin();

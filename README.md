@@ -51,12 +51,12 @@ Windows PowerShell:
 
 The first `flyway:info` shows pending migrations. `flyway:migrate` applies them; the final `flyway:info` confirms their status. Keep the same terminal open so Flyway can read the values loaded from `.env`.
 
-The V1 migration creates the users table. Run ./mvnw javafx:run to open the application. No default student account is inserted. Register a student and inspect the new row in IntelliJ. The classroom `admin / admin` login still works; the next student exercise extends registration with an index number.
+The V1 migration creates the users table, and V2 adds the student index-number column. Run ./mvnw javafx:run to open the application. No default student account is inserted. Register a student and inspect the new row in IntelliJ. The classroom `admin / admin` login still works.
 
 ## Flow
 
-`LoginController` keeps the classroom `admin / admin` check. The **Create an account** link opens `register.fxml`; `RegisterController` validates fields and uses `AuthService.registerStudent()` to save a BCrypt hash in Neon. The form returns to login after success. The registered account is saved, but the classroom login still accepts only `admin / admin`. `SceneManager` centralizes scene loading. This branch is the starting point for the index-number exercise in `TASKS.md`.
+`LoginController` keeps the classroom `admin / admin` check. The **Create an account** link opens `register.fxml`; `RegisterController` validates fields and uses `AuthService.registerStudent()` to save a BCrypt hash in Neon. The form returns to login after success. The registered account is saved, but the classroom login still accepts only `admin / admin`. `SceneManager` centralizes scene loading. This branch contains the completed index-number exercise from `step-5`.
 
-## Index-number exercise
+## Index-number solution
 
-Students add the `index_number` column in a new Flyway V2 migration and carry the new registration field through FXML, controller, service, repository, and `User`. The solution is in `step-6`. No V2 migration file is included in this starter.
+Run Flyway again to apply `V2__add_index_number_to_users.sql` before registering students with this branch. V2 adds a nullable, unique `index_number` column, so earlier rows remain valid. The form requires an index number for new registrations; `RegisterController` passes it through `AuthService` to `UserRepository`, and `User` carries it when read back. The duplicate message covers either unique field. The classroom login remains `admin / admin`.

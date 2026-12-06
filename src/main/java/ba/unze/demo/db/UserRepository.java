@@ -11,7 +11,7 @@ import java.util.Optional;
 /** Repository pattern: keeps the SQL for user records in one place. */
 public class UserRepository {
     public Optional<StoredUser> findByUsername(String username) throws SQLException {
-        String sql = "SELECT id, first_name, last_name, username, password_hash, role "
+        String sql = "SELECT id, first_name, last_name, username, index_number, password_hash, role "
                 + "FROM users WHERE username = ?";
         try (Connection connection = DBConnection.open();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -27,26 +27,29 @@ public class UserRepository {
                         rows.getString("first_name"),
                         rows.getString("last_name"),
                         rows.getString("username"),
+                        rows.getString("index_number"),
                         rows.getString("role"));
                 return Optional.of(new StoredUser(user, rows.getString("password_hash")));
             }
         }
     }
 
-    public boolean insertStudent(String firstName, String lastName, String username, String passwordHash)
+    public boolean insertStudent(String firstName, String lastName, String username, String indexNumber,
+                                 String passwordHash)
             throws SQLException {
-        String sql = "INSERT INTO users (first_name, last_name, username, password_hash, role) "
-                + "VALUES (?, ?, ?, ?, 'STUDENT')";
+        String sql = "INSERT INTO users (first_name, last_name, username, index_number, password_hash, role) "
+                + "VALUES (?, ?, ?, ?, ?, 'STUDENT')";
         try (Connection connection = DBConnection.open();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, firstName);
             statement.setString(2, lastName);
             statement.setString(3, username);
-            statement.setString(4, passwordHash);
+            statement.setString(4, indexNumber);
+            statement.setString(5, passwordHash);
             statement.executeUpdate();
             return true;
         } catch (SQLException exception) {
-            // PostgreSQL uses SQLSTATE 23505 for a unique constraint violation.
+            // PostgreSQL uses SQLSTATE 23505 for either unique constraint.
             if ("23505".equals(exception.getSQLState())) {
                 return false;
             }
