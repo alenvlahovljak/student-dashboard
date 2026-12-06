@@ -1,6 +1,6 @@
 # Student Dashboard
 
-Step 10 is the student logout exercise. The working dashboard welcomes the registered student by first and last name, and students add a sign-out action. Registration, BCrypt authentication, and V1/V2 Flyway migrations remain available.
+This is the completed Student Dashboard. Students can register with an index number, log in with a BCrypt-verified password, see a full-name welcome, and sign out. Registration uses Neon PostgreSQL and V1/V2 Flyway migrations. The logout exercise starts at `step-10`; `step-11` and `main` contain its solution.
 
 ## Setup
 
@@ -55,4 +55,4 @@ V1 creates the users table, and V2 adds the student index-number column. Run `./
 
 ## Flow
 
-`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`, which calls `authService.authenticate(username, password)`. A matching `User` is passed to the dashboard, which displays `user.fullName()`. Add sign-out to this simplified screen by following `TASKS.md`.
+`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`. A matching `User` opens the dashboard, which displays `user.fullName()`. The **Sign out** button calls `StudentDashboardApplication.showLogin()` through `DashboardController` and returns to a fresh login scene. `TASKS.md` contains the student assignment for the `step-10` starter.

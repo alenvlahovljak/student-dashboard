@@ -37,7 +37,9 @@ public class StudentDashboardApplication extends Application {
     }
 
     public void showDashboard(User user) throws IOException {
-        scenes.show("views/dashboard.fxml", "Student Dashboard", (DashboardController controller) ->
-                controller.setUser(user));
+        scenes.show("views/dashboard.fxml", "Student Dashboard", (DashboardController controller) -> {
+            controller.setUser(user);
+            controller.setApplication(this);
+        });
     }
 }
