@@ -1,6 +1,6 @@
 # Student Dashboard
 
-This classroom app uses Neon PostgreSQL for student registration, BCrypt for password hashes, and Flyway for schema changes. The login still uses the classroom `admin / admin` check through Step 6. Step 5 gives students an index-number exercise; Step 6 shows its solution.
+This Step 7 starter has Neon PostgreSQL registration, BCrypt password hashes, and V1/V2 Flyway migrations. Students connect the prepared authentication service to the login screen. The solution is in `step-8`.
 
 ## Setup
 
@@ -51,12 +51,8 @@ Windows PowerShell:
 
 The first `flyway:info` shows pending migrations. `flyway:migrate` applies them; the final `flyway:info` confirms their status. Keep the same terminal open so Flyway can read the values loaded from `.env`.
 
-The V1 migration creates the users table, and V2 adds the student index-number column. Run ./mvnw javafx:run to open the application. No default student account is inserted. Register a student and inspect the new row in IntelliJ. The classroom `admin / admin` login still works.
+V1 creates the users table, and V2 adds the student index-number column. Run `./mvnw javafx:run` to open the application. Register a student and inspect the new row in IntelliJ. Login returns an error until the two TODOs in `TASKS.md` are completed.
 
-## Flow
+## Flow and exercise
 
-`LoginController` keeps the classroom `admin / admin` check. The **Create an account** link opens `register.fxml`; `RegisterController` validates fields and uses `AuthService.registerStudent()` to save a BCrypt hash in Neon. The form returns to login after success. The registered account is saved, but the classroom login still accepts only `admin / admin`. `SceneManager` centralizes scene loading. This branch contains the completed index-number exercise from `step-5`.
-
-## Index-number solution
-
-Run Flyway again to apply `V2__add_index_number_to_users.sql` before registering students with this branch. V2 adds a nullable, unique `index_number` column, so earlier rows remain valid. The form requires an index number for new registrations; `RegisterController` passes it through `AuthService` to `UserRepository`, and `User` carries it when read back. The duplicate message covers either unique field. The classroom login remains `admin / admin`.
+`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. Complete its two TODOs: pass the service from `StudentDashboardApplication.showLogin()`, then call `authService.authenticate(username, password)` in `authenticateStudent()`. The dashboard initially greets the username. See `TASKS.md` for checks.

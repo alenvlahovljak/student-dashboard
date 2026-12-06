@@ -4,7 +4,7 @@ import ba.unze.demo.controllers.DashboardController;
 import ba.unze.demo.controllers.LoginController;
 import ba.unze.demo.controllers.RegisterController;
 import ba.unze.demo.db.UserRepository;
-import ba.unze.demo.model.LoginModel;
+import ba.unze.demo.model.User;
 import ba.unze.demo.service.AuthService;
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -12,7 +12,6 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class StudentDashboardApplication extends Application {
-    private final LoginModel loginModel = new LoginModel();
     private final AuthService authService = new AuthService(new UserRepository());
     private SceneManager scenes;
 
@@ -25,8 +24,8 @@ public class StudentDashboardApplication extends Application {
 
     public void showLogin() throws IOException {
         scenes.show("views/login.fxml", "Student Dashboard - Login", (LoginController controller) -> {
-            controller.setModel(loginModel);
             controller.setApplication(this);
+            // TODO Step 7: give LoginController the AuthService used by registration.
         });
     }
 
@@ -37,10 +36,8 @@ public class StudentDashboardApplication extends Application {
         });
     }
 
-    public void showDashboard() throws IOException {
-        scenes.show("views/dashboard.fxml", "Student Dashboard", (DashboardController controller) -> {
-            controller.setModel(loginModel);
-            controller.setApplication(this);
-        });
+    public void showDashboard(User user) throws IOException {
+        scenes.show("views/dashboard.fxml", "Student Dashboard", (DashboardController controller) ->
+                controller.setUser(user));
     }
 }
