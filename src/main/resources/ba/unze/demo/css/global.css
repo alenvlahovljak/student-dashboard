@@ -1,0 +1,28 @@
+.root {
+    -fx-background-color: #f4f7fb;
+    -fx-font-family: "System";
+}
+
+.title {
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18;
+}
+
+.button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.text-field, .password-field {
+    -fx-background-radius: 6;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 10;
+}

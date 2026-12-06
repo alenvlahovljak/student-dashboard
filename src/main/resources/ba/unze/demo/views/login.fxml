@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="342.0" prefWidth="480.0" spacing="8.0"
+      xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/global.css"
+      fx:controller="ba.unze.demo.controllers.LoginController">
+    <Label text="Login" styleClass="title" />
+    <Label text="Username" />
+    <TextField fx:id="usernameField" maxWidth="300.0" promptText="Username" />
+    <Label text="Password" />
+    <PasswordField fx:id="passwordField" maxWidth="300.0" promptText="Password" />
+    <Button fx:id="loginButton" onAction="#handleLogin" text="Login" />
+    <Label fx:id="messageLabel" alignment="CENTER" minHeight="38.0" wrapText="true" />
+</VBox>
