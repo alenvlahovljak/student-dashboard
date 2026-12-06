@@ -1,6 +1,6 @@
 # Student Dashboard
 
-Step 9 demonstrates the personal dashboard after database login. It welcomes the registered student by first and last name. Registration, BCrypt authentication, and V1/V2 Flyway migrations remain available.
+Step 10 is the student logout exercise. The working dashboard welcomes the registered student by first and last name, and students add a sign-out action. Registration, BCrypt authentication, and V1/V2 Flyway migrations remain available.
 
 ## Setup
 
@@ -55,4 +55,4 @@ V1 creates the users table, and V2 adds the student index-number column. Run `./
 
 ## Flow
 
-`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`, which calls `authService.authenticate(username, password)`. A matching `User` is passed to the dashboard, which displays `user.fullName()`. The next exercise adds sign-out to this simplified screen.
+`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`, which calls `authService.authenticate(username, password)`. A matching `User` is passed to the dashboard, which displays `user.fullName()`. Add sign-out to this simplified screen by following `TASKS.md`.
