@@ -1,6 +1,6 @@
 # Student Dashboard
 
-Step 8 completes database-backed login. A registered student can log in with a BCrypt-checked password and open the dashboard. Registration and the V1/V2 Flyway migrations remain available.
+Step 9 demonstrates the personal dashboard after database login. It welcomes the registered student by first and last name. Registration, BCrypt authentication, and V1/V2 Flyway migrations remain available.
 
 ## Setup
 
@@ -53,6 +53,6 @@ The first `flyway:info` shows pending migrations. `flyway:migrate` applies them;
 
 V1 creates the users table, and V2 adds the student index-number column. Run `./mvnw javafx:run` to open the application. Register a student and inspect the new row in IntelliJ. Log in with the registered account after the migration and registration checks.
 
-## Flow and exercise
+## Flow
 
-`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`, which calls `authService.authenticate(username, password)`. A matching `User` is passed to the dashboard, which initially greets the username. See `TASKS.md` for the student exercise that this branch solves.
+`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` already loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `LoginController` has the validation, success/error messages, and scene navigation. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`, which calls `authService.authenticate(username, password)`. A matching `User` is passed to the dashboard, which displays `user.fullName()`. The next exercise adds sign-out to this simplified screen.
