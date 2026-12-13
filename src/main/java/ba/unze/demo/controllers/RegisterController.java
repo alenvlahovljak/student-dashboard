@@ -8,7 +8,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
-import java.sql.SQLException;
+import org.hibernate.HibernateException;
 
 public class RegisterController {
     @FXML private TextField firstNameField;
@@ -62,7 +62,8 @@ public class RegisterController {
                 return;
             }
             application.showLogin();
-        } catch (SQLException | IllegalStateException exception) {
+        } catch (HibernateException | IllegalStateException exception) {
+            // Hibernate reports database errors; missing DB settings cause IllegalStateException.
             messageLabel.setText("The database is unavailable. Check your connection settings.");
             exception.printStackTrace();
         } catch (IOException exception) {
