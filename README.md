@@ -1,66 +1,93 @@
 # Student Dashboard
 
-This Student Dashboard uses Neon PostgreSQL and V1/V2 Flyway migrations. Students can register with an index number, log in with a BCrypt-verified password, see a full-name welcome, and sign out. Hibernate handles user lookup and registration in this solution; `step-13` contains the student exercise.
+A JavaFX application for registering students, signing in, viewing a personal welcome, and signing out. It uses JDK 25, Maven, FXML, Neon PostgreSQL, Flyway, Hibernate ORM, and BCrypt. The `main` branch contains the completed Step 15 application.
 
-## Setup
+## Teaching steps
 
-Use JDK 25. Create a Neon project and open Connect. Turn Connection pooling off, then paste the full connection string into DATABASE_URL in .env as shown in .env.example. On macOS/Linux run source .env; in Windows PowerShell run . .\scripts\load-neon.ps1. Configure the same DB_URL, DB_USER, and DB_PASSWORD in IntelliJ IDEA if launching there.
+Each `step-N` branch is a cumulative snapshot. Exercise starters deliberately leave work for students; compare them with the following solution branch after trying the task.
 
-## View the Neon database in IntelliJ IDEA
-
-The **Database** tool window is for inspecting data. Its connection does not set environment variables for the JavaFX app.
-
-1. Open **Database**, click **+** > **Data Source** > **PostgreSQL**. In the dialog shown in class, click **Download** if the PostgreSQL driver says **Not downloaded**. Leave **Connection type** on **default**.
-2. In Neon **Connect**, select the same branch, database, and role used in `.env`, with Connection pooling off. Read its direct URL as `postgresql://ROLE:PASSWORD@HOST/DATABASE?sslmode=require`.
-3. Replace IntelliJ's local values:
-
-| IntelliJ field | Value from Neon |
+| Branch | What changes |
 | --- | --- |
-| Host | `HOST`, not `localhost` |
-| Port | `5432`, unless Neon shows another port |
-| User | `ROLE` |
-| Password | `PASSWORD` |
-| Database | `DATABASE`, not necessarily the project name |
-| URL | `jdbc:postgresql://HOST:5432/DATABASE?sslmode=require` |
+| `step-1` | Start with the JavaFX login and dashboard screens and classroom test credentials. |
+| `step-2` | Configure Neon PostgreSQL and add V1, which creates the `users` table. |
+| `step-3` | Add a JDBC connection, a user repository, a screen-facing `User` record, and BCrypt authentication logic. |
+| `step-4` | Add the registration screen, validation, and database insert. Login still uses the classroom check. |
+| `step-5` | Exercise starter: add a student index number. |
+| `step-6` | Add V2 and complete the index-number field through the registration layers. |
+| `step-7` | Exercise starter: connect the prepared database authentication service to Login. |
+| `step-8` | Complete database login; hardcoded credentials are no longer accepted. |
+| `step-9` | Greet the signed-in student by first and last name. |
+| `step-10` | Exercise starter: add dashboard sign-out. |
+| `step-11` | Complete sign-out to a fresh Login screen. |
+| `step-12` | Introduce Hibernate for the login lookup; registration still uses JDBC. |
+| `step-13` | Exercise starter: migrate registration to Hibernate. |
+| `step-14` | Complete Hibernate registration and remove the remaining JDBC connection class. |
+| `step-15` | Build and validate Hibernate during application startup, before showing Login. |
 
-Keep the user and password in their own fields. The URL starts with `jdbc:`, contains no credentials, and must name the same host and database because IntelliJ's URL field overrides the fields above. Click **Test Connection**, then **OK**. After running Flyway, refresh the data source and look under `public` > **Tables** for `users` and `flyway_schema_history`.
+## Set up Neon and environment variables
 
-To run the JavaFX app directly in IntelliJ, also open **Run** > **Edit Configurations** > **Launcher** > **Environment variables**. Set `DB_URL` to the same JDBC URL, `DB_USER` to the role, and `DB_PASSWORD` to the password. This Run Configuration is separate from the Database data source. [JetBrains PostgreSQL guide](https://www.jetbrains.com/help/idea/postgresql.html).
+1. Use **JDK 25**. The project includes `mvnw`, `mvnw.cmd`, and `.mvn/wrapper` so everyone uses the Maven version selected by the project. Keep these wrapper files in Git; they are build tools, not generated output.
+2. Create a Neon PostgreSQL project. In **Connect**, choose the database and role and turn **Connection pooling off** for a direct connection. Copy the full URL in this shape: `postgresql://ROLE:PASSWORD@HOST/DATABASE?sslmode=require`.
+3. Copy `.env.example` to `.env` beside `pom.xml`. Replace the `DATABASE_URL` example with your own Neon URL. Keep the quotes. `.env` is ignored by Git because it contains your password; never commit or share it. `.env.example` is safe to commit.
+4. The `.env` file derives `DB_URL`, `DB_USER`, and `DB_PASSWORD` for the application. It also sets `FLYWAY_URL`, `FLYWAY_USER`, and `FLYWAY_PASSWORD` to the same database for migrations. A JDBC URL starts with `jdbc:postgresql://`; the original Neon URL starts with `postgresql://`.
 
-## Run database migrations
+The IntelliJ **Database** window is a separate connection for inspecting tables. It does not set the JavaFX application's environment variables. To add that data source, choose **Database → + → Data Source → PostgreSQL**, download the driver if prompted, and enter the host, port, database, role, and password from Neon. Use `jdbc:postgresql://HOST:5432/DATABASE?sslmode=require` in its URL field. Test the connection and inspect `public.users` and `public.flyway_schema_history` after migrating. [JetBrains PostgreSQL guide](https://www.jetbrains.com/help/idea/postgresql.html).
 
-From the project directory, use the block for your terminal after adding your Neon connection string to `.env`.
+To run from IntelliJ, open **Run → Edit Configurations → Launcher → Environment variables** and set the same `DB_URL`, `DB_USER`, and `DB_PASSWORD` derived from your Neon URL. The Run Configuration and Flyway must point to the same Neon branch and database.
 
-macOS/Linux:
+## Apply database migrations
+
+V1 creates `users` with the student's name, unique username, password hash, and role. V2 adds a unique `index_number` column; it is nullable so older rows remain valid. Flyway records applied versions in `flyway_schema_history`. Do not edit a migration that has already been applied.
+
+From the project directory on macOS/Linux:
 
 ~~~sh
 source .env
 ./mvnw flyway:info
 ./mvnw flyway:migrate
 ./mvnw flyway:info
+./mvnw javafx:run
 ~~~
 
-Windows PowerShell:
+On Windows PowerShell:
 
 ~~~powershell
 . .\scripts\load-neon.ps1
 .\mvnw.cmd flyway:info
 .\mvnw.cmd flyway:migrate
 .\mvnw.cmd flyway:info
+.\mvnw.cmd javafx:run
 ~~~
 
-The first `flyway:info` shows pending migrations. `flyway:migrate` applies them; the final `flyway:info` confirms their status. Keep the same terminal open so Flyway can read the values loaded from `.env`.
+The first `flyway:info` shows pending scripts; `flyway:migrate` applies them; the final `flyway:info` confirms the result. Keep the same terminal open for these commands. Hibernate uses `validate`: it checks the existing table at startup but does not create it or apply migrations. Run V1 and V2 before launching the completed app.
 
-V1 creates the users table, and V2 adds the student index-number column. Run `./mvnw javafx:run` to open the application. Register a student and inspect the new row in IntelliJ. Log in with the registered account after the migration and registration checks.
+## How the completed app works
 
-## Flow
+### Startup
 
-`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`. A matching `User` opens the dashboard, which displays `user.fullName()`. The **Sign out** button returns to a fresh login scene.
+`Launcher` starts `StudentDashboardApplication`. Its `init()` calls `HibernateUtil.sessionFactory()` before the JavaFX window opens. The shared `SessionFactory` reads the `DB_` variables, connects to Neon, and validates the `UserEntity` mapping against `users`. A missing column such as `index_number`, or an unavailable database, stops startup with an error. `start()` then opens Login; `stop()` closes the factory. This moves the first connection wait to application launch rather than making the connection faster.
 
-## Hibernate database access
+### Registration
 
-`UserEntity` maps Java fields to the existing `users` table. It is a mutable class with a no-argument constructor so Hibernate can create it. The `User` record remains the value passed to screens and never contains `passwordHash`. `UserRepository.findByUsername()` opens a Hibernate `Session`, runs a parameterized HQL query, and returns the user plus its stored hash to `AuthService`, which verifies the entered password with BCrypt. The repository pattern still keeps database access behind one class; Hibernate replaces the hand-written JDBC query, not that pattern.
+`register.fxml` sends input to `RegisterController`. It rejects blank fields, index numbers longer than 20 characters, passwords shorter than eight characters, and mismatched password confirmation. `AuthService.registerStudent()` hashes the password with BCrypt. `UserRepository.insertStudent()` saves a `UserEntity` inside a Hibernate transaction. A duplicate username or index number returns `false` so the controller can show the duplicate message; other database errors remain errors. Successful registration returns to Login.
 
-`HibernateUtil` reads the same `DB_URL`, `DB_USER`, and `DB_PASSWORD` variables already used by the app. Its `SessionFactory` is shared, while each repository operation opens and closes a `Session`. `hibernate.hbm2ddl.auto=validate` only checks the mapping. Flyway remains responsible for schema changes. Run V1 and V2 before using the app.
+### Login and dashboard
 
-`UserRepository.insertStudent()` now persists a `UserEntity` in a transaction. A successful commit returns `true`; PostgreSQL SQLSTATE `23505` means a duplicate username or index number and returns `false`. Other database errors are reported to the student. The repository still separates database access from controllers, and `AuthService` still hashes passwords before saving them. The student exercise remains available on `step-13`.
+`LoginController` rejects empty username or password, then calls `AuthService.authenticate()`. The service asks `UserRepository.findByUsername()` for the matching row. The repository opens a short-lived Hibernate `Session` and runs a parameterized HQL query. It returns `StoredUser`: a `User` for the screen plus a separate password hash for verification. The hash is never part of the screen-facing `User` record.
+
+`AuthService` uses `BCrypt.checkpw(enteredPassword, storedHash)`. A match returns `Optional<User>`; an unknown username or wrong password returns an empty optional and the same generic error message. The app passes the authenticated `User` to `DashboardController`, which shows `user.fullName()`. **Sign out** replaces the dashboard with a fresh Login scene. There is no global `UserSession` in this lesson.
+
+## Where to look in the code
+
+| File | Responsibility |
+| --- | --- |
+| `src/main/java/ba/unze/demo/StudentDashboardApplication.java` | JavaFX lifecycle and scene entry points. |
+| `src/main/java/ba/unze/demo/SceneManager.java` | Reusable FXML loading and scene switching. |
+| `src/main/java/ba/unze/demo/controllers/` | Login, registration, and dashboard actions and messages. |
+| `src/main/java/ba/unze/demo/service/AuthService.java` | Coordinates password hashing/checking and repository calls. |
+| `src/main/java/ba/unze/demo/db/UserRepository.java` | Repository boundary for finding and saving users through Hibernate. |
+| `src/main/java/ba/unze/demo/db/UserEntity.java` | Hibernate mapping to the Flyway-managed `users` table, including the private hash. |
+| `src/main/java/ba/unze/demo/model/User.java` | Immutable, password-free data passed to the dashboard. |
+| `src/main/resources/db/migration/` | V1 and V2 SQL migrations owned by Flyway. |
+
+The repository pattern still separates database access from controllers. Hibernate replaces hand-written JDBC operations inside the repository; it does not replace the repository's role in the design.
