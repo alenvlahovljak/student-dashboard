@@ -4,6 +4,7 @@ import ba.unze.demo.controllers.DashboardController;
 import ba.unze.demo.controllers.LoginController;
 import ba.unze.demo.controllers.RegisterController;
 import ba.unze.demo.db.UserRepository;
+import ba.unze.demo.db.HibernateUtil;
 import ba.unze.demo.model.User;
 import ba.unze.demo.service.AuthService;
 import javafx.application.Application;
@@ -41,5 +42,10 @@ public class StudentDashboardApplication extends Application {
             controller.setUser(user);
             controller.setApplication(this);
         });
+    }
+
+    @Override
+    public void stop() {
+        HibernateUtil.close();
     }
 }

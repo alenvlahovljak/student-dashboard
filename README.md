@@ -1,6 +1,6 @@
 # Student Dashboard
 
-This is the completed Student Dashboard. Students can register with an index number, log in with a BCrypt-verified password, see a full-name welcome, and sign out. Registration uses Neon PostgreSQL and V1/V2 Flyway migrations. The logout exercise starts at `step-10`; `step-11` and `main` contain its solution.
+This Student Dashboard uses Neon PostgreSQL and V1/V2 Flyway migrations. Students can register with an index number, log in with a BCrypt-verified password, see a full-name welcome, and sign out. In `step-12`, login reads users through Hibernate; registration still uses JDBC so students can migrate it in the next exercise.
 
 ## Setup
 
@@ -55,4 +55,10 @@ V1 creates the users table, and V2 adds the student index-number column. Run `./
 
 ## Flow
 
-`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`. A matching `User` opens the dashboard, which displays `user.fullName()`. The **Sign out** button calls `StudentDashboardApplication.showLogin()` through `DashboardController` and returns to a fresh login scene. `TASKS.md` contains the student assignment for the `step-10` starter.
+`RegisterController` saves students through `AuthService`. `AuthService.authenticate()` loads the stored BCrypt hash through `UserRepository` and returns `Optional<User>`. `StudentDashboardApplication.showLogin()` passes the service to `LoginController`. A matching `User` opens the dashboard, which displays `user.fullName()`. The **Sign out** button returns to a fresh login scene.
+
+## Hibernate login demonstration
+
+`UserEntity` maps Java fields to the existing `users` table. It is a mutable class with a no-argument constructor so Hibernate can create it. The `User` record remains the value passed to screens and never contains `passwordHash`. `UserRepository.findByUsername()` opens a Hibernate `Session`, runs a parameterized HQL query, and returns the user plus its stored hash to `AuthService`, which verifies the entered password with BCrypt. The repository pattern still keeps database access behind one class; Hibernate replaces the hand-written JDBC query, not that pattern.
+
+`HibernateUtil` reads the same `DB_URL`, `DB_USER`, and `DB_PASSWORD` variables already used by the app. Its `SessionFactory` is shared, while each repository operation opens and closes a `Session`. `hibernate.hbm2ddl.auto=validate` only checks the mapping. Flyway remains responsible for schema changes. Run V1 and V2 before logging in. `UserRepository.insertStudent()` is still JDBC in this branch; see `step-13` for the migration exercise.

@@ -15,7 +15,7 @@ public class AuthService {
         this.users = users;
     }
 
-    public Optional<User> authenticate(String username, String password) throws SQLException {
+    public Optional<User> authenticate(String username, String password) {
         // Load the stored hash, then check the entered password with BCrypt.
         Optional<UserRepository.StoredUser> stored = users.findByUsername(username);
         if (stored.isPresent() && BCrypt.checkpw(password, stored.get().passwordHash())) {

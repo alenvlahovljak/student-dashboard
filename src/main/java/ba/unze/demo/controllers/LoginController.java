@@ -9,8 +9,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.Optional;
+import org.hibernate.HibernateException;
 
 public class LoginController {
     @FXML private TextField usernameField;
@@ -43,7 +43,7 @@ public class LoginController {
             } else {
                 messageLabel.setText("Incorrect username or password.");
             }
-        } catch (SQLException | IllegalStateException exception) {
+        } catch (HibernateException | IllegalStateException exception) {
             messageLabel.setText("The database is unavailable. Check your connection settings.");
             exception.printStackTrace();
         } catch (IOException exception) {
@@ -52,7 +52,7 @@ public class LoginController {
         }
     }
 
-    private Optional<User> authenticateStudent(String username, String password) throws SQLException {
+    private Optional<User> authenticateStudent(String username, String password) {
         return authService.authenticate(username, password);
     }
 

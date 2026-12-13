@@ -1,36 +1,29 @@
 package ba.unze.demo.db;
 
 import ba.unze.demo.model.User;
+import org.hibernate.Session;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 
-/** Repository pattern: keeps the SQL for user records in one place. */
+/** Repository pattern: keeps database access for user records in one place. */
 public class UserRepository {
-    public Optional<StoredUser> findByUsername(String username) throws SQLException {
-        String sql = "SELECT id, first_name, last_name, username, index_number, password_hash, role "
-                + "FROM users WHERE username = ?";
-        try (Connection connection = DBConnection.open();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
-            // Bind the username as a value instead of joining it into the SQL.
-            statement.setString(1, username);
-            try (ResultSet rows = statement.executeQuery()) {
-                if (!rows.next()) {
-                    return Optional.empty();
-                }
-                // Keep the password hash separate from the User shown on screen.
-                User user = new User(
-                        rows.getLong("id"),
-                        rows.getString("first_name"),
-                        rows.getString("last_name"),
-                        rows.getString("username"),
-                        rows.getString("index_number"),
-                        rows.getString("role"));
-                return Optional.of(new StoredUser(user, rows.getString("password_hash")));
-            }
+    public Optional<StoredUser> findByUsername(String username) {
+        // A Session is one short database interaction; try-with-resources closes it.
+        try (Session session = HibernateUtil.sessionFactory().openSession()) {
+            // HQL names the Java entity and field, not the SQL table and column.
+            return session.createQuery("from UserEntity where username = :username", UserEntity.class)
+                    // Binding a parameter keeps the username out of the HQL text.
+                    .setParameter("username", username)
+                    .uniqueResultOptional()
+                    .map(entity -> {
+                        // Convert the database entity to a User without its password hash.
+                        User user = new User(entity.getId(), entity.getFirstName(), entity.getLastName(),
+                                entity.getUsername(), entity.getIndexNumber(), entity.getRole());
+                        return new StoredUser(user, entity.getPasswordHash());
+                    });
         }
     }
 
