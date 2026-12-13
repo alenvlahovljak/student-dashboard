@@ -1,10 +1,14 @@
-# Task 3: Add sign-out to the dashboard
+# Exercise: Complete the Hibernate migration
 
-Start from `step-10`. The student can register, log in with the stored BCrypt password hash, and see a welcome message with first and last name. The simplified dashboard has no sign-out button yet. Add it yourself:
+Login already reads users through Hibernate. Registration still saves them with JDBC. Make registration use Hibernate while keeping the same behavior for the student.
 
-1. In `dashboard.fxml`, add a **Sign out** button with `onAction="#handleLogout"`. Add a `Label` with `fx:id="messageLabel"` for navigation errors. Keep `global.css` and the existing layout style.
-2. In `DashboardController`, add a `StudentDashboardApplication` field and a `setApplication(...)` method. Add an `@FXML handleLogout()` method that calls `application.showLogin()`. Handle `IOException` by setting `messageLabel` to a useful error and logging the exception, following the pattern in `RegisterController`.
-3. In `StudentDashboardApplication.showDashboard(User user)`, pass `this` to the dashboard controller along with the `User`. The controller needs the application reference to change scenes.
-4. Run the app, log in as a registered student, select **Sign out**, and confirm that the login screen appears. Log in again to confirm the flow still works.
+Your result should satisfy these checks:
 
-There is no shared session manager in this exercise: replacing the dashboard scene discards that controller and its `User` reference. The password hash stays in the database and is never shown on the dashboard. The `step-10` branch contains the task starter; `step-11` and `main` show the solution.
+- A new student is saved in the existing `users` table and can log in afterward.
+- The stored password is a BCrypt hash; it is never included in the `User` shown on screen.
+- A duplicate username or index number shows the existing duplicate message. An unrelated database failure is reported as an error.
+- No direct JDBC connection code is needed by the finished application.
+
+Use `UserEntity`, `HibernateUtil`, and the existing repository as your starting points. Decide how a database write should be completed safely. Keep the V1 and V2 Flyway migrations unchanged.
+
+Try a new registration, a correct and incorrect login, and both duplicate cases. When you are done, compare your approach with `step-14`.

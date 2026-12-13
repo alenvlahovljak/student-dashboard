@@ -30,6 +30,7 @@ public class UserRepository {
     public boolean insertStudent(String firstName, String lastName, String username, String indexNumber,
                                  String passwordHash)
             throws SQLException {
+        // Student task: migrate this remaining JDBC write to a Hibernate Session and transaction.
         String sql = "INSERT INTO users (first_name, last_name, username, index_number, password_hash, role) "
                 + "VALUES (?, ?, ?, ?, ?, 'STUDENT')";
         try (Connection connection = DBConnection.open();
