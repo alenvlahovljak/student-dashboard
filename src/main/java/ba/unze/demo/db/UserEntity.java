@@ -17,24 +17,24 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // @Column links camelCase Java fields to columns created by Flyway.
-    @Column(name = "first_name", nullable = false)
+    // @Column links camelCase fields to Flyway columns; lengths match V1 and V2.
+    @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
 
-    @Column(name = "last_name", nullable = false)
+    @Column(name = "last_name", nullable = false, length = 100)
     private String lastName;
 
-    @Column(name = "username", nullable = false, unique = true)
+    @Column(name = "username", nullable = false, unique = true, length = 100)
     private String username;
 
     @Column(name = "index_number", unique = true, length = 20)
     private String indexNumber;
 
     // Only this database entity holds the hash; the User passed to screens does not.
-    @Column(name = "password_hash", nullable = false)
+    @Column(name = "password_hash", nullable = false, length = 255)
     private String passwordHash;
 
-    @Column(name = "role", nullable = false)
+    @Column(name = "role", nullable = false, length = 20)
     private String role;
 
     protected UserEntity() {

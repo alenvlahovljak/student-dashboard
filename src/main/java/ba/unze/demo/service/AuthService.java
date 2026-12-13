@@ -4,7 +4,6 @@ import ba.unze.demo.db.UserRepository;
 import ba.unze.demo.model.User;
 import org.mindrot.jbcrypt.BCrypt;
 
-import java.sql.SQLException;
 import java.util.Optional;
 
 /** Service layer: coordinates user lookup and password hashing for the UI. */
@@ -25,8 +24,7 @@ public class AuthService {
     }
 
     public boolean registerStudent(String firstName, String lastName, String username, String indexNumber,
-                                   String password)
-            throws SQLException {
+                                   String password) {
         // Save a one-way hash, never the entered password.
         String hash = BCrypt.hashpw(password, BCrypt.gensalt());
         // The repository returns false when the database rejects a duplicate username or index number.
