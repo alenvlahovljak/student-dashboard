@@ -17,6 +17,14 @@ public class StudentDashboardApplication extends Application {
     private SceneManager scenes;
 
     @Override
+    public void init() {
+        // JavaFX calls init() before start(), on its launcher thread.
+        // Build the factory now: it connects to Neon and validates the Flyway-managed table.
+        // A missing migration fails startup instead of waiting for the first login click.
+        HibernateUtil.sessionFactory();
+    }
+
+    @Override
     public void start(Stage stage) throws IOException {
         scenes = new SceneManager(stage);
         showLogin();
